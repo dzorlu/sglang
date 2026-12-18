@@ -795,6 +795,8 @@ class Inkling2ForConditionalGeneration(nn.Module):
         if module_name == "lm_head":
             # The head and its LoRA B span the padded vocab, as the checkpoint's unembed.
             return text.hidden_size, text.padded_vocab_size
+        if module_name == "embed_tokens":
+            return text.padded_vocab_size, text.hidden_size
         if module_name in ("gate_up_proj", "gate_up_proj_moe"):
             return text.hidden_size, 2 * text.intermediate_size
         if module_name in ("down_proj", "down_proj_moe"):
